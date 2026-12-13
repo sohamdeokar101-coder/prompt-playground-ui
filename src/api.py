@@ -1,10 +1,11 @@
 import os
 import time
-from typing import List, Dict, Any, Optional
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
-from openai import OpenAI
+from typing import Any
+
 from dotenv import load_dotenv
+from fastapi import FastAPI
+from openai import OpenAI
+from pydantic import BaseModel
 
 load_dotenv()
 
@@ -21,7 +22,7 @@ class ModelConfig(BaseModel):
 
 class ExecutionRequest(BaseModel):
     user_input: str
-    configs: List[ModelConfig]
+    configs: list[ModelConfig]
 
 
 def get_openai_client():
@@ -30,7 +31,7 @@ def get_openai_client():
 
 
 @app.post("/api/benchmark")
-def run_benchmark(req: ExecutionRequest) -> List[Dict[str, Any]]:
+def run_benchmark(req: ExecutionRequest) -> list[dict[str, Any]]:
     """Executes prompt against multiple configurations and computes response metrics."""
     client = get_openai_client()
     results = []
@@ -52,29 +53,33 @@ def run_benchmark(req: ExecutionRequest) -> List[Dict[str, Any]]:
             completion_text = response.choices[0].message.content.strip()
             tokens_used = response.usage.total_tokens if response.usage else 0
 
-            results.append({
-                "model_name": config.model_name,
-                "system_prompt": config.system_prompt,
-                "temperature": config.temperature,
-                "top_p": config.top_p,
-                "max_tokens": config.max_tokens,
-                "output_text": completion_text,
-                "latency_seconds": elapsed_time,
-                "tokens_used": tokens_used,
-                "status": "success",
-            })
+            results.append(
+                {
+                    "model_name": config.model_name,
+                    "system_prompt": config.system_prompt,
+                    "temperature": config.temperature,
+                    "top_p": config.top_p,
+                    "max_tokens": config.max_tokens,
+                    "output_text": completion_text,
+                    "latency_seconds": elapsed_time,
+                    "tokens_used": tokens_used,
+                    "status": "success",
+                }
+            )
         except Exception as e:
             elapsed_time = round(time.time() - start_time, 3)
-            results.append({
-                "model_name": config.model_name,
-                "system_prompt": config.system_prompt,
-                "temperature": config.temperature,
-                "top_p": config.top_p,
-                "max_tokens": config.max_tokens,
-                "output_text": f"Error: {str(e)}",
-                "latency_seconds": elapsed_time,
-                "tokens_used": 0,
-                "status": "error",
-            })
+            results.append(
+                {
+                    "model_name": config.model_name,
+                    "system_prompt": config.system_prompt,
+                    "temperature": config.temperature,
+                    "top_p": config.top_p,
+                    "max_tokens": config.max_tokens,
+                    "output_text": f"Error: {str(e)}",
+                    "latency_seconds": elapsed_time,
+                    "tokens_used": 0,
+                    "status": "error",
+                }
+            )
 
     return results

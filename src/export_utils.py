@@ -1,8 +1,8 @@
 import json
-from typing import Dict, Any
+from typing import Any
 
 
-def generate_json_template(config: Dict[str, Any], user_input: str) -> str:
+def generate_json_template(config: dict[str, Any], user_input: str) -> str:
     """Exports model playground settings and prompt into a standardized JSON template."""
     payload = {
         "playground_version": "1.0",
@@ -20,7 +20,7 @@ def generate_json_template(config: Dict[str, Any], user_input: str) -> str:
     return json.dumps(payload, indent=2)
 
 
-def generate_python_snippet(config: Dict[str, Any], user_input: str) -> str:
+def generate_python_snippet(config: dict[str, Any], user_input: str) -> str:
     """Generates an executable Python script snippet using the OpenAI SDK."""
     model = config.get("model_name", "qwen3-vl:4b")
     temp = config.get("temperature", 0.7)

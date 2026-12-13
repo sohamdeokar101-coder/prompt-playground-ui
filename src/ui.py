@@ -1,6 +1,8 @@
 import os
+
 import requests
 import streamlit as st
+
 from src.export_utils import generate_json_template, generate_python_snippet
 
 st.set_page_config(
@@ -110,7 +112,9 @@ if "benchmark_results" in st.session_state:
         with st.expander("📥 Export Config A"):
             json_exp_a = generate_json_template(res_a, user_input)
             py_exp_a = generate_python_snippet(res_a, user_input)
-            st.download_button("Download JSON Template", json_exp_a, "config_a.json", "application/json")
+            st.download_button(
+                "Download JSON Template", json_exp_a, "config_a.json", "application/json"
+            )
             st.code(py_exp_a, language="python")
 
     # Pane B Output
@@ -126,5 +130,7 @@ if "benchmark_results" in st.session_state:
         with st.expander("📥 Export Config B"):
             json_exp_b = generate_json_template(res_b, user_input)
             py_exp_b = generate_python_snippet(res_b, user_input)
-            st.download_button("Download JSON Template", json_exp_b, "config_b.json", "application/json")
+            st.download_button(
+                "Download JSON Template", json_exp_b, "config_b.json", "application/json"
+            )
             st.code(py_exp_b, language="python")

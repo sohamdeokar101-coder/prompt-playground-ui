@@ -5,17 +5,13 @@ import time
 
 def run_app():
     print("🚀 Launching FastAPI Benchmarking Engine on port 8000...")
-    backend = subprocess.Popen(
-        [sys.executable, "-m", "uvicorn", "src.api:app", "--port", "8000"]
-    )
+    backend = subprocess.Popen([sys.executable, "-m", "uvicorn", "src.api:app", "--port", "8000"])
 
     time.sleep(2)
 
     print("🎨 Opening Streamlit Prompt Playground UI on port 8501...")
     # Fix: Changed 'src.ui.py' to 'src/ui.py'
-    frontend = subprocess.Popen(
-        [sys.executable, "-m", "streamlit", "run", "src/ui.py"]
-    )
+    frontend = subprocess.Popen([sys.executable, "-m", "streamlit", "run", "src/ui.py"])
 
     try:
         backend.wait()
